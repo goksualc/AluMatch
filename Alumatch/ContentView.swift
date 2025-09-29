@@ -9,59 +9,66 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        ZStack {
-            Color.white.ignoresSafeArea()
+        NavigationStack {
+            ZStack {
+                Color.white.ignoresSafeArea()
 
-            VStack(spacing: 24) {
-                Spacer(minLength: 24)
+                VStack(spacing: 24) {
+                    Spacer(minLength: 24)
 
-                // Centered abstract alumni/community illustration
-                CommunityIllustrationView()
-                    .frame(width: 220, height: 220)
-                    .accessibilityHidden(true)
+                    // Centered abstract alumni/community illustration
+                    CommunityIllustrationView()
+                        .frame(width: 220, height: 220)
+                        .accessibilityHidden(true)
 
-                // Title & Subtitle
-                VStack(spacing: 8) {
-                    Text("Join Alumatch")
-                        .font(.system(size: 36, weight: .bold, design: .rounded))
-                        .foregroundColor(.black)
-                        .multilineTextAlignment(.center)
+                    // Title & Subtitle
+                    VStack(spacing: 8) {
+                        Text("Join Alumatch")
+                            .font(.system(size: 36, weight: .bold, design: .rounded))
+                            .foregroundColor(.black)
+                            .multilineTextAlignment(.center)
 
-                    Text("Become part of the Alumatch community.")
-                        .font(.system(size: 17, weight: .regular, design: .rounded))
-                        .foregroundColor(.gray)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, 24)
-                }
-
-                Spacer()
-
-                // Action Buttons
-                VStack(spacing: 16) {
-                    Button(action: {}) {
-                        Text("University Email")
-                            .font(.system(size: 18, weight: .semibold, design: .rounded))
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(PrimaryFilledButtonStyle())
-
-                    Button(action: {}) {
-                        Text("LinkedIn")
-                            .font(.system(size: 18, weight: .semibold, design: .rounded))
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(PrimaryFilledButtonStyle())
-
-                    Button(action: {}) {
-                        Text("Already have an account? Log in")
-                            .font(.system(size: 15, weight: .regular, design: .rounded))
+                        Text("Become part of the Alumatch community.")
+                            .font(.system(size: 17, weight: .regular, design: .rounded))
                             .foregroundColor(.gray)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 24)
                     }
-                    .buttonStyle(.plain)
-                    .padding(.top, 4)
+
+                    Spacer()
+
+                    // Action Buttons
+                    VStack(spacing: 16) {
+                        NavigationLink {
+                            SignupFormView()
+                                .navigationBarBackButtonHidden(false)
+                        } label: {
+                            Text("University Email")
+                                .font(.system(size: 18, weight: .semibold, design: .rounded))
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(PrimaryFilledButtonStyle())
+
+                        NavigationLink {
+                            LinkedInLoginView()
+                        } label: {
+                            Text("LinkedIn")
+                                .font(.system(size: 18, weight: .semibold, design: .rounded))
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(PrimaryFilledButtonStyle())
+
+                        Button(action: {}) {
+                            Text("Already have an account? Log in")
+                                .font(.system(size: 15, weight: .regular, design: .rounded))
+                                .foregroundColor(.gray)
+                        }
+                        .buttonStyle(.plain)
+                        .padding(.top, 4)
+                    }
+                    .padding(.horizontal, 24)
+                    .padding(.bottom, 32)
                 }
-                .padding(.horizontal, 24)
-                .padding(.bottom, 32)
             }
         }
     }
@@ -73,7 +80,7 @@ struct ContentView: View {
 
 // MARK: - Styles & Colors
 
-private struct PrimaryFilledButtonStyle: ButtonStyle {
+struct PrimaryFilledButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .padding(.vertical, 18)
@@ -84,13 +91,13 @@ private struct PrimaryFilledButtonStyle: ButtonStyle {
     }
 }
 
-private extension Color {
+extension Color {
     static let harvardRed = Color(red: 0xA5 / 255.0, green: 0x1C / 255.0, blue: 0x30 / 255.0)
 }
 
 // MARK: - Illustration
 /// Minimal abstract "network" illustration to evoke an alumni community.
-private struct CommunityIllustrationView: View {
+struct CommunityIllustrationView: View {
     var body: some View {
         ZStack {
             // connecting lines
